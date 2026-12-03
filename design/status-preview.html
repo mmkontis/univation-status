@@ -28,15 +28,16 @@ a{color:var(--brand)}
 </head>
 <body>
 <h1>status.theunivation.com</h1>
-<p class="changed"><b>What changed, 3 Dec 2026:</b> the first version. One page on GitHub Pages that reads Better Stack's public status JSON for Univation: API, Website and Database with their state now, 90 day bars (30 on a phone) and uptime, "Video calls and AI mentors" as Coming soon, past incidents, and a link to Better Stack's own page when the data can't load. Every frame below is the real page (<code>../index.html</code>) with sample data, so this file can't drift from it.</p>
+<p class="changed"><b>What changed, 3 Dec 2026, 19:30:</b> design 2, Minas's pick: the state is the headline, rows without icons, the same blue in dark mode with a dark gray card, plus the 40 px grid of the API root page and a "View all" button when there are more than five past incidents (frame "Many past incidents"). <b>Before that, 19:05:</b> the first version. One page on GitHub Pages that reads Better Stack's public status JSON for Univation: API, Website and Database with their state now, 90 day bars (30 on a phone) and uptime, "Video calls and AI mentors" as Coming soon, past incidents, and a link to Better Stack's own page when the data can't load. Every frame below is the real page (<code>../index.html</code>) with sample data, so this file can't drift from it.</p>
 
 <h2>Desktop, 1280 wide (shown at half size)</h2>
-<p class="note">Source: <code>index.html</code>. Light follows the API root page (root.ts): hero blue with glow and grid; dark trades it for navy.</p>
+<p class="note">Source: <code>index.html</code>. The hero blue with its glow and grid in both modes; dark mode only turns the card dark gray.</p>
 <div class="row">
 <figure><div class="desk"><iframe src="../index.html?demo=up&amp;theme=light" title="All normal, light" loading="lazy"></iframe></div><figcaption><b>All systems normal, light</b><span>?demo=up&amp;theme=light</span></figcaption></figure>
 <figure><div class="desk"><iframe src="../index.html?demo=up&amp;theme=dark" title="All normal, dark" loading="lazy"></iframe></div><figcaption><b>All systems normal, dark</b><span>?demo=up&amp;theme=dark</span></figcaption></figure>
 <figure><div class="desk"><iframe src="../index.html?demo=down&amp;theme=light" title="Website down" loading="lazy"></iframe></div><figcaption><b>Website down now</b><span>?demo=down: red band, the row says Down, today's bar is red</span></figcaption></figure>
 <figure><div class="desk"><iframe src="../index.html?demo=slow&amp;theme=light" title="Database degraded" loading="lazy"></iframe></div><figcaption><b>Database degraded</b><span>?demo=slow: amber band and row</span></figcaption></figure>
+<figure><div class="desk"><iframe src="../index.html?demo=many&amp;theme=light" title="Many past incidents" loading="lazy"></iframe></div><figcaption><b>Many past incidents</b><span>?demo=many: the latest five, then "View all 9 incidents" opens the rest</span></figcaption></figure>
 <figure><div class="desk"><iframe src="../index.html?demo=paused&amp;theme=light" title="Checks paused" loading="lazy"></iframe></div><figcaption><b>Checks paused</b><span>?demo=paused: what shows if Better Stack pauses the free plan's monitors (no sign-in for 3 months)</span></figcaption></figure>
 <figure><div class="desk"><iframe src="../index.html?demo=offline&amp;theme=light" title="Can't load" loading="lazy"></iframe></div><figcaption><b>Live status could not load</b><span>?demo=offline: points to univation.betteruptime.com</span></figcaption></figure>
 </div>

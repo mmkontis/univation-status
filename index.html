@@ -7,14 +7,15 @@
   needs no server and keeps working when the API or the website is down. When the JSON can't be read, it says so and
   links to Better Stack's own page for the same data (BACKUP).
 
-  The look is the API root page's (univation-node/node/src/root.ts), itself made of the landing's parts: the hero blue
-  with its glow and 40 px grid, the white logo and links, a glass badge, one white card in a glass frame. Dark mode
-  trades the blue for the navy of the hero's portrait panels.
+  The look is the landing's, cut down to what a status page needs: the hero blue with its soft glow and 40 px grid
+  (as on the API root page), the white logo, the system font, one white card. The state is the headline, with the
+  time of the last check under it. Dark mode keeps the same blue and only turns the card dark gray. Past incidents
+  show the latest five, with a button for the rest.
 
   Rows: COMPONENTS below, matched by their public name on Better Stack's page. A row marked soon shows "Coming soon"
   until a resource with its name appears there; adding the monitor to the page in Better Stack is all it takes.
 
-  Design check without live data: ?demo=up|down|slow|paused|offline|loading, and ?theme=light|dark.
+  Design check without live data: ?demo=up|down|slow|paused|many|offline|loading, and ?theme=light|dark.
   Every state side by side: design/status-preview.html.
 -->
 <html lang="en">
@@ -23,8 +24,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src https://univation.betteruptime.com; base-uri 'none'; form-action 'none'">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#0066FF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#001B52" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0066FF">
 <meta name="description" content="Live status of Univation's API, website and database, with 90 days of history.">
 <link rel="canonical" href="https://status.theunivation.com/">
 <meta property="og:type" content="website">
@@ -34,118 +34,118 @@
 <title>Univation Status</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%230085FF%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231B5AF6%22%2F%3E%3C%2FlinearGradient%3E%3Ccircle%20cx%3D%22128%22%20cy%3D%22128%22%20r%3D%22128%22%20fill%3D%22url(%23g)%22%2F%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M70%2080H107V136.351C107%20143.206%20108.152%20148.759%20110.456%20153.009C112.896%20157.26%20117.91%20159.385%20125.5%20159.385C133.09%20159.385%20138.037%20157.26%20140.341%20153.009C142.78%20148.759%20144%20143.275%20144%20136.557V80H181V143.549C181%20161.099%20175.647%20173.096%20164.94%20179.54C154.368%20185.847%20141.222%20189%20125.5%20189C109.914%20189%2096.7674%20185.847%2086.0604%20179.54C75.3535%20173.096%2070%20161.167%2070%20143.755V80Z%22%2F%3E%3C%2Fsvg%3E">
 <style>
-:root{color-scheme:light;--top:#0066FF;--mid:#1673FF;--end:#0055DD;--glow:rgba(255,255,255,.22);--glow-edge:rgba(255,255,255,.07);--grid:rgba(255,255,255,.06);--soft:rgba(255,255,255,.88);--faint:rgba(255,255,255,.6);--glass:rgba(255,255,255,.1);--glass-line:rgba(255,255,255,.16);--cta:#fff;--cta-ink:#0066FF;--cta-hover:rgba(255,255,255,.9);--lift:0 20px 25px -5px rgba(255,255,255,.1),0 48px 96px -40px rgba(0,16,64,.6);--card:#fff;--ink:#0F172A;--muted:#64748B;--line:#EEF2F7;--meta:#F8FAFC;--tile:linear-gradient(135deg,rgba(0,102,255,.14),rgba(0,102,255,.04));--tile-line:rgba(0,102,255,.12);--tile-ink:#0066FF;--up:34,197,94;--slow:245,158,11;--down:239,68,68;--maint:59,130,246;--none:148,163,184;--up-ink:#15803D;--slow-ink:#B45309;--down-ink:#B91C1C;--maint-ink:#1D4ED8;--none-ink:#475569;--up-band:#F0FDF4;--slow-band:#FFFBEB;--down-band:#FEF2F2;--maint-band:#EFF6FF;--none-band:#F1F5F9;--track:#E2E8F0;--dash:#CBD5E1;--tip:#0F172A;--tip-ink:#fff}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--top:#001B52;--mid:#00225F;--end:#000E30;--glow:rgba(0,102,255,.4);--glow-edge:rgba(0,102,255,.12);--grid:rgba(255,255,255,.045);--glass:rgba(255,255,255,.06);--glass-line:rgba(255,255,255,.12);--cta:#0066FF;--cta-ink:#fff;--cta-hover:#1A75FF;--lift:0 48px 96px -40px rgba(0,0,0,.7);--card:#0A1A42;--ink:#F1F5F9;--muted:#94A3B8;--line:rgba(255,255,255,.08);--meta:rgba(255,255,255,.03);--tile:linear-gradient(135deg,rgba(0,102,255,.34),rgba(0,102,255,.1));--tile-line:rgba(96,165,250,.24);--tile-ink:#93C5FD;--up-ink:#4ADE80;--slow-ink:#FBBF24;--down-ink:#F87171;--maint-ink:#93C5FD;--none-ink:#CBD5E1;--up-band:rgba(34,197,94,.12);--slow-band:rgba(245,158,11,.12);--down-band:rgba(239,68,68,.14);--maint-band:rgba(59,130,246,.16);--none-band:rgba(255,255,255,.06);--track:rgba(255,255,255,.09);--dash:rgba(255,255,255,.18);--tip:#F1F5F9;--tip-ink:#0F172A}}
-:root[data-theme=dark]{color-scheme:dark;--top:#001B52;--mid:#00225F;--end:#000E30;--glow:rgba(0,102,255,.4);--glow-edge:rgba(0,102,255,.12);--grid:rgba(255,255,255,.045);--glass:rgba(255,255,255,.06);--glass-line:rgba(255,255,255,.12);--cta:#0066FF;--cta-ink:#fff;--cta-hover:#1A75FF;--lift:0 48px 96px -40px rgba(0,0,0,.7);--card:#0A1A42;--ink:#F1F5F9;--muted:#94A3B8;--line:rgba(255,255,255,.08);--meta:rgba(255,255,255,.03);--tile:linear-gradient(135deg,rgba(0,102,255,.34),rgba(0,102,255,.1));--tile-line:rgba(96,165,250,.24);--tile-ink:#93C5FD;--up-ink:#4ADE80;--slow-ink:#FBBF24;--down-ink:#F87171;--maint-ink:#93C5FD;--none-ink:#CBD5E1;--up-band:rgba(34,197,94,.12);--slow-band:rgba(245,158,11,.12);--down-band:rgba(239,68,68,.14);--maint-band:rgba(59,130,246,.16);--none-band:rgba(255,255,255,.06);--track:rgba(255,255,255,.09);--dash:rgba(255,255,255,.18);--tip:#F1F5F9;--tip-ink:#0F172A}
+:root{color-scheme:light;--blue:#0066FF;--deep:#0052D9;--card:#fff;--edge:0 0 0 0 transparent;--lift:0 32px 64px -32px rgba(0,22,80,.6);--ink:#0F172A;--muted:#64748B;--line:#EDF0F4;--track:#E8ECF1;--up:36,186,98;--slow:245,158,11;--down:239,68,68;--maint:59,130,246;--none:148,163,184;--up-ink:#15803D;--slow-ink:#B45309;--down-ink:#B91C1C;--maint-ink:#1D4ED8;--none-ink:#64748B;--soon-bg:#F1F5F9;--soon-ink:#475569;--tip:#0F172A;--tip-ink:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--card:#232529;--edge:0 0 0 1px rgba(255,255,255,.1);--lift:0 32px 64px -32px rgba(0,0,0,.65);--ink:#F2F3F5;--muted:#9AA1AC;--line:rgba(255,255,255,.08);--track:rgba(255,255,255,.1);--up-ink:#4ADE80;--slow-ink:#FBBF24;--down-ink:#F87171;--maint-ink:#93C5FD;--none-ink:#A3A9B4;--soon-bg:rgba(255,255,255,.08);--soon-ink:#C3C8D0;--tip:#F4F4F5;--tip-ink:#18181B}}
+:root[data-theme=dark]{color-scheme:dark;--card:#232529;--edge:0 0 0 1px rgba(255,255,255,.1);--lift:0 32px 64px -32px rgba(0,0,0,.65);--ink:#F2F3F5;--muted:#9AA1AC;--line:rgba(255,255,255,.08);--track:rgba(255,255,255,.1);--up-ink:#4ADE80;--slow-ink:#FBBF24;--down-ink:#F87171;--maint-ink:#93C5FD;--none-ink:#A3A9B4;--soon-bg:rgba(255,255,255,.08);--soon-ink:#C3C8D0;--tip:#F4F4F5;--tip-ink:#18181B}
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--end)}
-body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;overflow-x:hidden;color:#fff;font:16px/1.5 ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";-webkit-font-smoothing:antialiased;background:radial-gradient(56rem 36rem at 50% 18rem,var(--glow),var(--glow-edge) 45%,transparent 72%),linear-gradient(180deg,var(--top),var(--mid) 52%,var(--end))}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/40px 40px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 25%,transparent 75%);mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 25%,transparent 75%)}
+html{background:var(--deep)}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;overflow-x:hidden;color:#fff;font:16px/1.5 ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";-webkit-font-smoothing:antialiased;background:radial-gradient(64rem 30rem at 50% 6rem,rgba(255,255,255,.24),rgba(255,255,255,.07) 48%,transparent 72%),linear-gradient(180deg,var(--blue) 0%,var(--blue) 34%,var(--deep) 100%)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px) 0 0/40px 40px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 24%,#000 25%,transparent 75%);mask-image:radial-gradient(ellipse 70% 60% at 50% 24%,#000 25%,transparent 75%)}
 header,main,footer{position:relative;z-index:1}
 a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 a:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:6px}
-.card a:focus-visible{outline-color:var(--tile-ink)}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;max-width:1536px;margin:0 auto;padding:24px 32px}
-.brand{display:flex;align-items:center;gap:64px}
-.logo{display:block;width:130px;height:auto;aspect-ratio:1515/270;transition:opacity .2s}
-.brand>a:hover .logo{opacity:.9}
-nav{display:flex;gap:32px}
-nav a{position:relative;font-size:14px;font-weight:500;line-height:20px;color:rgba(255,255,255,.85);transition:color .2s}
-nav a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;background:rgba(255,255,255,.3);transition:width .3s}
-nav a:hover{color:#fff}
-nav a:hover::after,nav a:focus-visible::after{width:100%}
-.cta{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 24px;border-radius:12px;background:var(--cta);color:var(--cta-ink);font-size:14px;font-weight:500;transition:transform .3s,background-color .3s}
-.cta svg{width:16px;height:16px;transition:transform .2s}
-.cta:hover{transform:scale(1.05);background:var(--cta-hover)}
-.cta:hover svg{transform:translateX(2px)}
-main{flex:1;display:flex;flex-direction:column;align-items:center;padding:40px 16px 72px;text-align:center}
-.badge{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--glass);border:1px solid var(--glass-line);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:14px;font-weight:500;line-height:21px;white-space:nowrap}
-.badge svg{width:16px;height:16px}
-h1{margin-top:24px;font-size:clamp(40px,6vw,64px);font-weight:700;line-height:1.05;letter-spacing:-.025em}
-.shine{background:linear-gradient(135deg,#fff 0%,#C8DDFF 50%,#fff 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
-.lead{max-width:38rem;margin-top:16px;font-size:18px;line-height:1.625;color:var(--soft);text-wrap:balance}
-.frame{width:100%;max-width:760px;margin-top:40px;padding:6px;border-radius:30px;background:var(--glass);border:1px solid var(--glass-line);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:var(--lift);text-align:left}
-.card{overflow:hidden;border-radius:24px;background:var(--card);color:var(--ink)}
-.up{--c:var(--up);--k:var(--up-ink);--band:var(--up-band)}
-.slow{--c:var(--slow);--k:var(--slow-ink);--band:var(--slow-band)}
-.down{--c:var(--down);--k:var(--down-ink);--band:var(--down-band)}
-.maint,.soon{--c:var(--maint);--k:var(--maint-ink);--band:var(--maint-band)}
-.none,.paused,.loading,.offline{--c:var(--none);--k:var(--none-ink);--band:var(--none-band)}
-.dot{flex:none;width:8px;height:8px;border-radius:50%;background:rgb(var(--c));box-shadow:0 0 0 3px rgba(var(--c),.18)}
-.overall{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:8px 8px 0;padding:14px 16px;border-radius:16px;background:var(--band);color:var(--k);font-size:16px;font-weight:600;line-height:1.4}
-.overall .dot{animation:pulse 2.4s ease-out infinite}
-.overall .go{display:inline-flex;align-items:center;gap:6px;margin-left:auto;padding:7px 12px;border-radius:10px;background:var(--card);box-shadow:0 0 0 1px var(--line);color:var(--tile-ink);font-size:13px;font-weight:600;white-space:nowrap}
+.card a:focus-visible{outline-color:var(--ink)}
+.bar{display:flex;align-items:center;gap:14px;width:100%;max-width:1200px;margin:0 auto;padding:22px 32px}
+.brand{display:flex;transition:opacity .2s}
+.brand:hover{opacity:.88}
+.logo{display:block;width:118px;height:auto;aspect-ratio:1515/270}
+.sep{width:1px;height:18px;background:rgba(255,255,255,.35)}
+.page{font-size:15px;font-weight:500;line-height:1;color:rgba(255,255,255,.88)}
+.site{margin-left:auto;display:inline-flex;align-items:center;gap:5px;padding:8px 0;font-size:14px;font-weight:500;color:rgba(255,255,255,.88);transition:color .2s}
+.site svg{width:14px;height:14px;transition:transform .2s}
+.site:hover{color:#fff}
+.site:hover svg{transform:translate(1px,-1px)}
+main{flex:1;display:flex;flex-direction:column;align-items:center;padding:52px 16px 72px}
+.hero{max-width:44rem;text-align:center}
+.up{--c:var(--up);--k:var(--up-ink)}
+.slow{--c:var(--slow);--k:var(--slow-ink)}
+.down{--c:var(--down);--k:var(--down-ink)}
+.maint{--c:var(--maint);--k:var(--maint-ink)}
+.none,.paused,.loading,.offline,.soon{--c:var(--none);--k:var(--none-ink)}
+.dot{display:inline-block;flex:none;width:8px;height:8px;border-radius:50%;background:rgb(var(--c));box-shadow:0 0 0 3px rgba(var(--c),.18)}
+.overall{font-size:clamp(32px,4.2vw,48px);font-weight:700;line-height:1.12;letter-spacing:-.03em;text-wrap:balance}
+.overall .dot{width:.3em;height:.3em;margin-right:.3em;vertical-align:middle;position:relative;top:-.07em;box-shadow:0 0 0 .14em rgba(var(--c),.3);animation:pulse 2.6s ease-out infinite}
+.overall.loading .dot,.overall.offline .dot,.overall.none .dot,.overall.paused .dot{animation:none}
+.overall .go{display:flex;width:max-content;align-items:center;gap:8px;height:44px;margin:24px auto 0;padding:0 20px;border-radius:12px;background:#fff;color:var(--blue);font-size:14px;font-weight:600;line-height:1;letter-spacing:0;box-shadow:0 20px 25px -5px rgba(255,255,255,.15),0 16px 32px -16px rgba(0,22,80,.5);transition:transform .3s}
+.overall .go:hover{transform:scale(1.04)}
 .overall .go svg{width:14px;height:14px}
-.list{list-style:none;padding:6px 24px 4px}
-.row{padding:18px 0 16px;border-top:1px solid var(--line)}
+.meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 20px;margin-top:16px;font-size:15px;line-height:1.5;color:rgba(255,255,255,.84)}
+.meta a{display:inline-flex;align-items:center;gap:3px;color:#fff;font-weight:600}
+.meta a:hover{text-decoration:underline;text-underline-offset:4px}
+.meta a svg{width:14px;height:14px}
+.overall:has(.go)+.meta a{display:none}
+.chip{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);font-size:12.5px;font-weight:600;line-height:1.3;color:#fff;vertical-align:1px}
+.card{width:100%;max-width:720px;margin-top:44px;border-radius:22px;background:var(--card);color:var(--ink);box-shadow:var(--edge),var(--lift);text-align:left;overflow:hidden}
+.list{list-style:none;padding:6px 28px 4px}
+.row{padding:20px 0 18px;border-top:1px solid var(--line)}
 .row:first-child{border-top:0}
-.head{display:flex;align-items:center;gap:12px}
-.tile{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--tile);box-shadow:inset 0 0 0 1px var(--tile-line);color:var(--tile-ink)}
-.tile svg{width:20px;height:20px}
-.what{flex:1;min-width:0}
-.name{display:block;font-size:15px;font-weight:600;line-height:1.35}
-.sub{display:block;font-size:13px;line-height:1.4;color:var(--muted)}
-.label{flex:none;display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;line-height:1.35;white-space:nowrap;color:var(--k)}
-.label.soon{padding:4px 10px;border-radius:999px;background:var(--band)}
-.bars{display:flex;gap:2px;height:34px;margin-top:14px}
+.head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.what{min-width:0}
+.name{display:block;font-size:16px;font-weight:600;line-height:1.3}
+.sub{display:block;margin-top:2px;font-size:13.5px;line-height:1.4;color:var(--muted)}
+.state{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px;padding-top:1px;text-align:right}
+.label{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;line-height:1.3;white-space:nowrap;color:var(--k)}
+.label.soon{padding:4px 10px;border-radius:999px;background:var(--soon-bg);color:var(--soon-ink);font-size:12.5px}
+.rate{font-size:12.5px;line-height:1.4;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.rate b{font-weight:500;color:var(--ink)}
+.bars{display:flex;gap:2px;height:28px;margin-top:14px}
 .bars i{flex:1;min-width:0;border-radius:2px;background:rgb(var(--c));transition:opacity .15s}
 .bars i.none,.bars i.paused,.bars.loading i{background:var(--track)}
-.bars i:hover{opacity:.7}
-.scale{display:flex;justify-content:space-between;gap:12px;margin-top:8px;font-size:12px;line-height:1.4;color:var(--muted);font-variant-numeric:tabular-nums}
-.scale b{font-weight:600;color:var(--ink)}
-.ghost{display:grid;place-items:center;height:34px;margin-top:14px;padding:0 12px;border:1px dashed var(--dash);border-radius:8px;font-size:12.5px;color:var(--muted);text-align:center}
-.past{padding:16px 24px 18px;border-top:1px solid var(--line)}
+.bars i:hover{opacity:.65}
+.scale{display:flex;justify-content:space-between;gap:12px;margin-top:8px;font-size:12px;line-height:1.4;color:var(--muted)}
+.row:has(~ .row .bars) .scale{display:none}
+.past{padding:18px 28px 22px;border-top:1px solid var(--line)}
 .past h2{font-size:13px;font-weight:600;line-height:1.4;color:var(--muted)}
 .past ul{list-style:none;margin-top:6px}
-.past li{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:14px;line-height:1.4}
+.past li{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:14px;line-height:1.4}
 .past li span:nth-child(2){flex:1;min-width:0}
+.past li[hidden]{display:none}
+.more{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:8px 14px;border:0;border-radius:10px;background:var(--soon-bg);color:var(--ink);font:inherit;font-size:13.5px;font-weight:600;line-height:1.2;cursor:pointer;transition:background-color .2s}
+.more:hover{background:var(--track)}
+.more:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.more svg{width:14px;height:14px;transition:transform .2s}
+.more[aria-expanded=true] svg{transform:rotate(180deg)}
 .past time{flex:none;font-size:12.5px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
 .past .clear{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;color:var(--muted)}
 .past .clear svg{flex:none;width:16px;height:16px;color:var(--up-ink)}
-.meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:12px 24px 14px;border-top:1px solid var(--line);background:var(--meta);font-size:12.5px;color:var(--muted)}
-.meta a{display:inline-flex;align-items:center;gap:4px;color:var(--tile-ink);font-weight:500}
-.meta a svg{width:14px;height:14px}
-.chip{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:var(--slow-band);color:var(--slow-ink);font-weight:600}
+.lead{max-width:36rem;margin-top:28px;text-align:center;color:rgba(255,255,255,.84)}
 .tip{position:fixed;left:0;top:0;z-index:10;pointer-events:none;max-width:240px;padding:8px 10px;border-radius:10px;background:var(--tip);color:var(--tip-ink);font-size:12.5px;line-height:1.4;text-align:left;box-shadow:0 12px 32px -12px rgba(0,0,0,.45);opacity:0;transition:opacity .12s}
 .tip.on{opacity:1}
 .tip b{display:block;font-weight:600}
-footer{width:100%;max-width:1536px;margin:0 auto;padding:0 32px 32px}
-.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);font-size:14px;color:var(--faint)}
-.foot nav{display:none}
+footer{width:100%;max-width:1200px;margin:0 auto;padding:0 32px 28px}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;font-size:13.5px;color:rgba(255,255,255,.7)}
+.foot nav{display:flex;gap:22px}
+.foot a{transition:color .2s}
 .foot a:hover{color:#fff}
-.rise{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
-.d1{animation-delay:.06s}
-.d2{animation-delay:.12s}
-.d3{animation-delay:.18s}
-@keyframes rise{from{opacity:0;transform:translateY(20px)}}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(var(--c),.5)}80%,100%{box-shadow:0 0 0 7px rgba(var(--c),0)}}
-@media (prefers-reduced-motion:reduce){.rise,.overall .dot{animation:none}.cta,.cta svg,nav a,nav a::after,.bars i,.tip{transition:none}}
-@media (max-width:640px){.bar{padding:16px 20px}.logo{width:120px}.brand nav{display:none}.cta{height:40px;padding:0 16px}main{padding:24px 16px 48px}h1{margin-top:20px}.lead{font-size:16px}.frame{margin-top:32px}.list{padding:4px 16px}.past,.meta{padding-left:16px;padding-right:16px}footer{padding:0 20px 24px}.foot{flex-direction:column;justify-content:center;gap:16px;padding-top:20px;text-align:center}.foot nav{display:flex;gap:24px}}
-@media (max-width:560px){.bars{gap:3px}.bars i:nth-child(-n+60){display:none}.wide{display:none}.overall .go{margin-left:18px}}
+.rise{animation:rise .55s cubic-bezier(.2,.7,.2,1) both}
+.d1{animation-delay:.08s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@keyframes pulse{0%{box-shadow:0 0 0 .14em rgba(var(--c),.3)}70%,100%{box-shadow:0 0 0 .26em rgba(var(--c),0)}}
+@media (prefers-reduced-motion:reduce){.rise,.overall .dot{animation:none}.brand,.site,.site svg,.overall .go,.foot a,.bars i,.tip,.more,.more svg{transition:none}}
+@media (max-width:640px){.bar{gap:12px;padding:16px 20px}.logo{width:108px}.page{font-size:14px}main{padding:30px 16px 52px}.overall{font-size:clamp(30px,8.8vw,36px)}.meta{margin-top:12px;font-size:14px}.card{margin-top:30px;border-radius:18px}.list{padding:2px 18px 0}.row{padding:18px 0 16px}.past{padding:16px 18px 18px}footer{padding:0 20px 24px}.foot{flex-direction:column;justify-content:center;gap:12px;text-align:center}}
+@media (max-width:560px){.bars{gap:3px}.bars i:nth-child(-n+60){display:none}.wide{display:none}}
 @media (min-width:561px){.narrow{display:none}}
 </style>
 </head>
 <body>
 <header class="bar">
-<div class="brand"><a href="https://www.theunivation.com" aria-label="Univation"><svg class="logo" viewBox="0 0 1515 270" fill="#fff" aria-hidden="true"><path d="M0.146285 97.788H59.1143V186.564C59.1143 197.364 60.9503 206.112 64.6223 212.808C68.5103 219.504 76.5023 222.852 88.5983 222.852C100.694 222.852 108.578 219.504 112.25 212.808C116.138 206.112 118.082 197.472 118.082 186.888V97.788H177.05V197.904C177.05 225.552 168.518 244.452 151.454 254.604C134.606 264.54 113.654 269.508 88.5983 269.508C63.7583 269.508 42.8063 264.54 25.7423 254.604C8.67829 244.452 0.146285 225.66 0.146285 198.228V97.788ZM268.801 97.788V119.172H269.449C276.361 109.236 284.029 102.324 292.453 98.436C301.093 94.548 311.137 92.604 322.585 92.604C345.049 92.604 361.033 98.976 370.537 111.72C380.257 124.464 385.117 141.096 385.117 161.616V264H326.149V183C326.149 182.568 326.149 182.028 326.149 181.38C326.149 180.732 326.149 180.084 326.149 179.436C326.149 177.492 326.149 175.44 326.149 173.28C326.149 171.12 326.041 168.96 325.825 166.8C325.393 160.104 323.449 153.948 319.993 148.332C316.537 142.5 309.733 139.584 299.581 139.584C287.701 139.584 279.601 143.472 275.281 151.248C270.961 158.808 268.801 167.772 268.801 178.14V264H209.833V97.788H268.801ZM478.148 97.788V264H419.18V97.788H478.148ZM448.664 0.911988C457.736 1.12799 465.512 4.47599 471.992 10.956C478.472 17.436 481.712 25.212 481.712 34.284C481.712 43.356 478.472 51.132 471.992 57.612C465.512 64.092 457.736 67.332 448.664 67.332C439.592 67.332 431.816 64.092 425.336 57.612C418.856 51.132 415.616 43.356 415.616 34.284C415.616 25.212 418.856 17.436 425.336 10.956C431.816 4.47599 439.592 1.23598 448.664 1.23598V0.911988ZM553.885 97.788L593.737 183L633.265 97.788H699.361L612.529 264H574.945L487.789 97.788H553.885ZM890.86 97.788V264H831.892V245.532H831.244C826.492 253.308 820.012 259.14 811.804 263.028C803.596 266.7 795.064 268.752 786.208 269.184C785.344 269.4 784.48 269.508 783.616 269.508C782.752 269.508 781.888 269.508 781.024 269.508C756.4 269.508 736.204 260.76 720.436 243.264C704.884 225.552 697.108 204.816 697.108 181.056C697.108 157.296 704.776 136.668 720.112 119.172C735.664 101.46 755.752 92.604 780.376 92.604C781.456 92.604 782.536 92.604 783.616 92.604C784.696 92.604 785.776 92.712 786.856 92.928C795.28 93.576 803.488 95.736 811.48 99.408C819.688 102.864 826.492 107.832 831.892 114.312V97.788H890.86ZM795.928 143.472C784.048 143.688 774.76 147.576 768.064 155.136C761.368 162.48 758.02 171.228 758.02 181.38C758.02 191.964 761.368 200.82 768.064 207.948C774.76 215.076 784.048 218.64 795.928 218.64C808.024 218.64 817.312 215.076 823.792 207.948C830.488 200.82 833.836 191.964 833.836 181.38C833.836 171.228 830.488 162.48 823.792 155.136C817.312 147.576 808.024 143.796 795.928 143.796V143.472ZM989.564 146.388V264H930.596V146.388H911.48V97.788H930.596V47.892H989.564V97.788H1022.94V146.388H989.564ZM1095.95 97.788V264H1036.98V97.788H1095.95ZM1066.47 0.911988C1075.54 1.12799 1083.31 4.47599 1089.79 10.956C1096.27 17.436 1099.51 25.212 1099.51 34.284C1099.51 43.356 1096.27 51.132 1089.79 57.612C1083.31 64.092 1075.54 67.332 1066.47 67.332C1057.39 67.332 1049.62 64.092 1043.14 57.612C1036.66 51.132 1033.42 43.356 1033.42 34.284C1033.42 25.212 1036.66 17.436 1043.14 10.956C1049.62 4.47599 1057.39 1.23598 1066.47 1.23598V0.911988ZM1217.7 92.28C1244.48 92.496 1267.81 100.38 1287.68 115.932C1307.77 131.268 1317.81 153.084 1317.81 181.38C1317.81 209.46 1307.77 231.168 1287.68 246.504C1267.81 261.84 1244.48 269.508 1217.7 269.508C1191.13 269.508 1167.8 261.948 1147.71 246.828C1127.62 231.492 1117.58 209.676 1117.58 181.38C1117.58 153.084 1127.52 131.268 1147.39 115.932C1167.48 100.38 1190.91 92.604 1217.7 92.604V92.28ZM1217.7 143.472C1205.82 143.688 1196.53 147.576 1189.83 155.136C1183.14 162.48 1179.79 171.228 1179.79 181.38C1179.79 191.964 1183.14 200.82 1189.83 207.948C1196.53 215.076 1205.82 218.64 1217.7 218.64C1229.79 218.64 1239.08 215.076 1245.56 207.948C1252.26 200.82 1255.6 191.964 1255.6 181.38C1255.6 171.228 1252.26 162.48 1245.56 155.136C1239.08 147.576 1229.79 143.796 1217.7 143.796V143.472ZM1398.52 97.788V119.172H1399.17C1406.08 109.236 1413.75 102.324 1422.17 98.436C1430.81 94.548 1440.86 92.604 1452.31 92.604C1474.77 92.604 1490.75 98.976 1500.26 111.72C1509.98 124.464 1514.84 141.096 1514.84 161.616V264H1455.87V183C1455.87 182.568 1455.87 182.028 1455.87 181.38C1455.87 180.732 1455.87 180.084 1455.87 179.436C1455.87 177.492 1455.87 175.44 1455.87 173.28C1455.87 171.12 1455.76 168.96 1455.55 166.8C1455.11 160.104 1453.17 153.948 1449.71 148.332C1446.26 142.5 1439.45 139.584 1429.3 139.584C1417.42 139.584 1409.32 143.472 1405 151.248C1400.68 158.808 1398.52 167.772 1398.52 178.14V264H1339.55V97.788H1398.52Z"/></svg></a><nav aria-label="Links"><a href="https://www.theunivation.com/privacy">Privacy</a><a href="https://www.theunivation.com/terms">Terms</a><a href="https://www.theunivation.com/contact">Contact</a></nav></div>
-<a class="cta" href="https://www.theunivation.com">Website<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+<a class="brand" href="https://www.theunivation.com" aria-label="Univation"><svg class="logo" viewBox="0 0 1515 270" fill="#fff" aria-hidden="true"><path d="M0.146285 97.788H59.1143V186.564C59.1143 197.364 60.9503 206.112 64.6223 212.808C68.5103 219.504 76.5023 222.852 88.5983 222.852C100.694 222.852 108.578 219.504 112.25 212.808C116.138 206.112 118.082 197.472 118.082 186.888V97.788H177.05V197.904C177.05 225.552 168.518 244.452 151.454 254.604C134.606 264.54 113.654 269.508 88.5983 269.508C63.7583 269.508 42.8063 264.54 25.7423 254.604C8.67829 244.452 0.146285 225.66 0.146285 198.228V97.788ZM268.801 97.788V119.172H269.449C276.361 109.236 284.029 102.324 292.453 98.436C301.093 94.548 311.137 92.604 322.585 92.604C345.049 92.604 361.033 98.976 370.537 111.72C380.257 124.464 385.117 141.096 385.117 161.616V264H326.149V183C326.149 182.568 326.149 182.028 326.149 181.38C326.149 180.732 326.149 180.084 326.149 179.436C326.149 177.492 326.149 175.44 326.149 173.28C326.149 171.12 326.041 168.96 325.825 166.8C325.393 160.104 323.449 153.948 319.993 148.332C316.537 142.5 309.733 139.584 299.581 139.584C287.701 139.584 279.601 143.472 275.281 151.248C270.961 158.808 268.801 167.772 268.801 178.14V264H209.833V97.788H268.801ZM478.148 97.788V264H419.18V97.788H478.148ZM448.664 0.911988C457.736 1.12799 465.512 4.47599 471.992 10.956C478.472 17.436 481.712 25.212 481.712 34.284C481.712 43.356 478.472 51.132 471.992 57.612C465.512 64.092 457.736 67.332 448.664 67.332C439.592 67.332 431.816 64.092 425.336 57.612C418.856 51.132 415.616 43.356 415.616 34.284C415.616 25.212 418.856 17.436 425.336 10.956C431.816 4.47599 439.592 1.23598 448.664 1.23598V0.911988ZM553.885 97.788L593.737 183L633.265 97.788H699.361L612.529 264H574.945L487.789 97.788H553.885ZM890.86 97.788V264H831.892V245.532H831.244C826.492 253.308 820.012 259.14 811.804 263.028C803.596 266.7 795.064 268.752 786.208 269.184C785.344 269.4 784.48 269.508 783.616 269.508C782.752 269.508 781.888 269.508 781.024 269.508C756.4 269.508 736.204 260.76 720.436 243.264C704.884 225.552 697.108 204.816 697.108 181.056C697.108 157.296 704.776 136.668 720.112 119.172C735.664 101.46 755.752 92.604 780.376 92.604C781.456 92.604 782.536 92.604 783.616 92.604C784.696 92.604 785.776 92.712 786.856 92.928C795.28 93.576 803.488 95.736 811.48 99.408C819.688 102.864 826.492 107.832 831.892 114.312V97.788H890.86ZM795.928 143.472C784.048 143.688 774.76 147.576 768.064 155.136C761.368 162.48 758.02 171.228 758.02 181.38C758.02 191.964 761.368 200.82 768.064 207.948C774.76 215.076 784.048 218.64 795.928 218.64C808.024 218.64 817.312 215.076 823.792 207.948C830.488 200.82 833.836 191.964 833.836 181.38C833.836 171.228 830.488 162.48 823.792 155.136C817.312 147.576 808.024 143.796 795.928 143.796V143.472ZM989.564 146.388V264H930.596V146.388H911.48V97.788H930.596V47.892H989.564V97.788H1022.94V146.388H989.564ZM1095.95 97.788V264H1036.98V97.788H1095.95ZM1066.47 0.911988C1075.54 1.12799 1083.31 4.47599 1089.79 10.956C1096.27 17.436 1099.51 25.212 1099.51 34.284C1099.51 43.356 1096.27 51.132 1089.79 57.612C1083.31 64.092 1075.54 67.332 1066.47 67.332C1057.39 67.332 1049.62 64.092 1043.14 57.612C1036.66 51.132 1033.42 43.356 1033.42 34.284C1033.42 25.212 1036.66 17.436 1043.14 10.956C1049.62 4.47599 1057.39 1.23598 1066.47 1.23598V0.911988ZM1217.7 92.28C1244.48 92.496 1267.81 100.38 1287.68 115.932C1307.77 131.268 1317.81 153.084 1317.81 181.38C1317.81 209.46 1307.77 231.168 1287.68 246.504C1267.81 261.84 1244.48 269.508 1217.7 269.508C1191.13 269.508 1167.8 261.948 1147.71 246.828C1127.62 231.492 1117.58 209.676 1117.58 181.38C1117.58 153.084 1127.52 131.268 1147.39 115.932C1167.48 100.38 1190.91 92.604 1217.7 92.604V92.28ZM1217.7 143.472C1205.82 143.688 1196.53 147.576 1189.83 155.136C1183.14 162.48 1179.79 171.228 1179.79 181.38C1179.79 191.964 1183.14 200.82 1189.83 207.948C1196.53 215.076 1205.82 218.64 1217.7 218.64C1229.79 218.64 1239.08 215.076 1245.56 207.948C1252.26 200.82 1255.6 191.964 1255.6 181.38C1255.6 171.228 1252.26 162.48 1245.56 155.136C1239.08 147.576 1229.79 143.796 1217.7 143.796V143.472ZM1398.52 97.788V119.172H1399.17C1406.08 109.236 1413.75 102.324 1422.17 98.436C1430.81 94.548 1440.86 92.604 1452.31 92.604C1474.77 92.604 1490.75 98.976 1500.26 111.72C1509.98 124.464 1514.84 141.096 1514.84 161.616V264H1455.87V183C1455.87 182.568 1455.87 182.028 1455.87 181.38C1455.87 180.732 1455.87 180.084 1455.87 179.436C1455.87 177.492 1455.87 175.44 1455.87 173.28C1455.87 171.12 1455.76 168.96 1455.55 166.8C1455.11 160.104 1453.17 153.948 1449.71 148.332C1446.26 142.5 1439.45 139.584 1429.3 139.584C1417.42 139.584 1409.32 143.472 1405 151.248C1400.68 158.808 1398.52 167.772 1398.52 178.14V264H1339.55V97.788H1398.52Z"/></svg></a>
+<span class="sep" aria-hidden="true"></span><span class="page">Status</span>
+<a class="site" href="https://www.theunivation.com">Website<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
 </header>
 <main>
-<span class="badge rise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>Live status</span>
-<h1 class="rise d1">Univation <span class="shine">Status</span></h1>
-<p class="lead rise d2">How Univation's API, website and database are doing, checked every 3 minutes, with 90 days of history.</p>
-<section class="frame rise d3" aria-labelledby="overall">
-<div class="card">
-<p class="overall loading" id="overall" aria-live="polite"><span class="dot" aria-hidden="true"></span><span>Checking the latest status</span></p>
+<div class="hero rise">
+<h1 class="overall loading" id="overall" aria-live="polite"><span class="dot" aria-hidden="true"></span><span>Checking the latest status</span></h1>
+<p class="meta" id="meta"><span>Checks by Better Stack</span><a href="https://univation.betteruptime.com">Detailed status</a></p>
+</div>
+<section class="card rise d1" aria-label="Services">
 <ul class="list" id="list"></ul>
 <section class="past" id="past" hidden></section>
-<div class="meta" id="meta"><span>Checks by Better Stack</span><a href="https://univation.betteruptime.com">Detailed status</a></div>
-</div>
 </section>
 <noscript><p class="lead">This page reads the live status with JavaScript. The same data is at <a href="https://univation.betteruptime.com"><u>univation.betteruptime.com</u></a>.</p></noscript>
 </main>
 <footer>
-<div class="foot"><nav aria-label="Legal"><a href="https://www.theunivation.com/privacy">Privacy</a><a href="https://www.theunivation.com/terms">Terms</a><a href="https://www.theunivation.com/contact">Contact</a></nav><span>&copy; <span id="year">2026</span> Univation. All rights reserved.</span></div>
+<div class="foot"><span>&copy; <span id="year">2026</span> Univation</span><nav aria-label="Legal"><a href="https://www.theunivation.com/privacy">Privacy</a><a href="https://www.theunivation.com/terms">Terms</a><a href="https://www.theunivation.com/contact">Contact</a></nav></div>
 </footer>
 <div class="tip" id="tip" role="tooltip"></div>
 <script>
@@ -171,6 +171,7 @@ footer{width:100%;max-width:1536px;margin:0 auto;padding:0 32px 32px}
   const ACTIVITY = icon('<path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/>')
   const OUT = icon('<path d="M7 7h10v10"/><path d="M7 17 17 7"/>')
   const CHECK = icon('<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>')
+  const CHEVRON = icon('<path d="m6 9 6 6 6-6"/>')
 
   /**
    * The rows, in this order. `match` is the resource's public name on Better Stack's status page. A Better Stack
@@ -195,6 +196,8 @@ footer{width:100%;max-width:1536px;margin:0 auto;padding:0 32px 32px}
     offline: 'Live status could not load',
   }
   const RANK = { up: 1, maint: 2, slow: 3, down: 4 }
+  /** Past incidents shown before the button; the button shows the rest. */
+  const PAST_SHOWN = 5
 
   const $ = (id) => document.getElementById(id)
   const esc = (text) => String(text ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
@@ -280,14 +283,12 @@ footer{width:100%;max-width:1536px;margin:0 auto;padding:0 32px 32px}
     const label = state === 'soon'
       ? `<span class="label soon">${LABEL.soon}</span>`
       : `<span class="label ${state}"><span class="dot" aria-hidden="true"></span>${LABEL[state]}</span>`
-    const head = `<div class="head"><span class="tile">${row.icon}</span><span class="what"><span class="name">${esc(row.name)}</span>${row.sub ? `<span class="sub">${esc(row.sub)}</span>` : ''}</span>${label}</div>`
-    if (state === 'soon') return `<li class="row">${head}<div class="ghost">History starts when it goes live</div></li>`
-    if (!res) {
-      const blank = '<i></i>'.repeat(DAYS)
-      return `<li class="row">${head}<div class="bars loading" aria-hidden="true">${blank}</div><div class="scale"><span><span class="wide">${DAYS} days ago</span><span class="narrow">30 days ago</span></span><span>Today</span></div></li>`
-    }
-    const days = daysOf(res, demo ? null : SINCE)
-    const scale = `<div class="scale"><span><span class="wide">${DAYS} days ago</span><span class="narrow">30 days ago</span></span><span><span class="wide">${percent(uptime(days, DAYS))}</span><span class="narrow">${percent(uptime(days, 30))}</span></span><span>Today</span></div>`
+    const days = res ? daysOf(res, demo ? null : SINCE) : null
+    const rate = days ? `<span class="rate"><span class="wide">${percent(uptime(days, DAYS))}</span><span class="narrow">${percent(uptime(days, 30))}</span></span>` : ''
+    const head = `<div class="head"><span class="what"><span class="name">${esc(row.name)}</span>${row.sub ? `<span class="sub">${esc(row.sub)}</span>` : ''}</span><span class="state">${label}${rate}</span></div>`
+    if (state === 'soon') return `<li class="row soon">${head}</li>`
+    const scale = `<div class="scale"><span><span class="wide">${DAYS} days ago</span><span class="narrow">30 days ago</span></span><span>Today</span></div>`
+    if (!res) return `<li class="row">${head}<div class="bars loading" aria-hidden="true">${'<i></i>'.repeat(DAYS)}</div>${scale}</li>`
     return `<li class="row">${head}${barsHtml(days, row.name)}${scale}</li>`
   }
 
@@ -340,14 +341,20 @@ footer{width:100%;max-width:1536px;margin:0 auto;padding:0 32px 32px}
       const state = stateOf(a.aggregate_state)
       items.push({ day, state: RANK[state] > 1 ? state : 'down', text: `${title}${a.ends_at || a.resolved_at ? '' : ' (ongoing)'}` })
     }
-    return items.sort((a, b) => String(b.day).localeCompare(String(a.day))).slice(0, 5)
+    return items.sort((a, b) => String(b.day).localeCompare(String(a.day)))
   }
 
+  /** Whether the visitor opened the full list; it stays open through the refreshes. */
+  let pastOpen = false
+  const moreText = (count) => (pastOpen ? 'Show fewer' : `View all ${count} incidents`)
+
   function pastHtml(items) {
-    const list = items.length
-      ? `<ul>${items.map((i) => `<li><span class="dot ${i.state}" aria-hidden="true"></span><span>${esc(i.text)}</span><time datetime="${esc(i.day)}">${esc(fmtShort(i.day))}</time></li>`).join('')}</ul>`
-      : `<p class="clear">${CHECK}No incidents in the last ${DAYS} days.</p>`
-    return `<h2>Past incidents</h2>${list}`
+    if (!items.length) return `<h2>Past incidents</h2><p class="clear">${CHECK}No incidents in the last ${DAYS} days.</p>`
+    const list = items.map((i, n) => `<li${!pastOpen && n >= PAST_SHOWN ? ' hidden' : ''}><span class="dot ${i.state}" aria-hidden="true"></span><span>${esc(i.text)}</span><time datetime="${esc(i.day)}">${esc(fmtShort(i.day))}</time></li>`).join('')
+    const more = items.length > PAST_SHOWN
+      ? `<button type="button" class="more" aria-expanded="${pastOpen}" aria-controls="past-list" data-count="${items.length}"><span>${moreText(items.length)}</span>${CHEVRON}</button>`
+      : ''
+    return `<h2>Past incidents</h2><ul id="past-list">${list}</ul>${more}`
   }
 
   function setOverall(state, extra = '') {
@@ -425,6 +432,11 @@ footer{width:100%;max-width:1536px;margin:0 auto;padding:0 32px 32px}
     if (kind === 'down') { web[0] = ['downtime', 420]; now.web = 'downtime'; aggregate = 'downtime' }
     if (kind === 'slow') { db[0] = ['degraded', 0]; now.db = 'degraded'; aggregate = 'degraded' }
     if (kind === 'paused') { now.api = now.web = now.db = 'not_monitored' }
+    if (kind === 'many') {
+      Object.assign(api, { 51: ['downtime', 120], 77: ['degraded', 0] })
+      Object.assign(web, { 30: ['downtime', 300], 66: ['downtime', 1260] })
+      Object.assign(db, { 15: ['degraded', 0] })
+    }
     const resource = (id, name, status, bad, position) => ({
       id: String(id),
       type: 'status_page_resource',
@@ -474,6 +486,14 @@ footer{width:100%;max-width:1536px;margin:0 auto;padding:0 32px 32px}
     if (!bar) return
     showTip(bar)
     e.stopPropagation()
+  })
+  $('past').addEventListener('click', (e) => {
+    const button = e.target.closest('.more')
+    if (!button) return
+    pastOpen = !pastOpen
+    button.setAttribute('aria-expanded', String(pastOpen))
+    button.firstElementChild.textContent = moreText(button.dataset.count)
+    $('past').querySelectorAll('li').forEach((li, n) => { li.hidden = !pastOpen && n >= PAST_SHOWN })
   })
   document.addEventListener('click', hideTip)
   addEventListener('scroll', hideTip, { passive: true })
