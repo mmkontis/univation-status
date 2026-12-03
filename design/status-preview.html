@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Status page preview</title>
+<style>
+:root{--canvas:#F6F8FC;--ink:#172033;--muted:#718096;--line:#E1E6EF;--brand:#0066FF}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--canvas);color:var(--ink);font:14px/1.5 ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:32px 24px 64px}
+h1{font-size:24px;line-height:1.25}
+.changed{margin-top:8px;color:var(--muted);max-width:72rem}
+.changed b{color:var(--ink)}
+h2{margin:40px 0 4px;font-size:16px}
+.note{color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:28px;margin-top:16px;align-items:flex-start}
+figure{display:flex;flex-direction:column;gap:10px}
+figcaption{font-size:13px;line-height:1.4}
+figcaption b{display:block;font-size:14px}
+figcaption span{color:var(--muted)}
+.desk{width:640px;height:725px;overflow:hidden;border-radius:14px;box-shadow:0 0 0 1px var(--line),0 12px 32px -16px rgba(15,23,42,.25);background:#fff}
+.desk iframe{width:1280px;height:1450px;border:0;transform:scale(.5);transform-origin:0 0}
+.phone{width:390px;height:844px;overflow:hidden;border-radius:28px;box-shadow:0 0 0 1px var(--line),0 12px 32px -16px rgba(15,23,42,.25);background:#fff}
+.phone iframe{width:390px;height:844px;border:0}
+a{color:var(--brand)}
+</style>
+</head>
+<body>
+<h1>status.theunivation.com</h1>
+<p class="changed"><b>What changed, 3 Dec 2026:</b> the first version. One page on GitHub Pages that reads Better Stack's public status JSON for Univation: API, Website and Database with their state now, 90 day bars (30 on a phone) and uptime, "Video calls and AI mentors" as Coming soon, past incidents, and a link to Better Stack's own page when the data can't load. Every frame below is the real page (<code>../index.html</code>) with sample data, so this file can't drift from it.</p>
+
+<h2>Desktop, 1280 wide (shown at half size)</h2>
+<p class="note">Source: <code>index.html</code>. Light follows the API root page (root.ts): hero blue with glow and grid; dark trades it for navy.</p>
+<div class="row">
+<figure><div class="desk"><iframe src="../index.html?demo=up&amp;theme=light" title="All normal, light" loading="lazy"></iframe></div><figcaption><b>All systems normal, light</b><span>?demo=up&amp;theme=light</span></figcaption></figure>
+<figure><div class="desk"><iframe src="../index.html?demo=up&amp;theme=dark" title="All normal, dark" loading="lazy"></iframe></div><figcaption><b>All systems normal, dark</b><span>?demo=up&amp;theme=dark</span></figcaption></figure>
+<figure><div class="desk"><iframe src="../index.html?demo=down&amp;theme=light" title="Website down" loading="lazy"></iframe></div><figcaption><b>Website down now</b><span>?demo=down: red band, the row says Down, today's bar is red</span></figcaption></figure>
+<figure><div class="desk"><iframe src="../index.html?demo=slow&amp;theme=light" title="Database degraded" loading="lazy"></iframe></div><figcaption><b>Database degraded</b><span>?demo=slow: amber band and row</span></figcaption></figure>
+<figure><div class="desk"><iframe src="../index.html?demo=paused&amp;theme=light" title="Checks paused" loading="lazy"></iframe></div><figcaption><b>Checks paused</b><span>?demo=paused: what shows if Better Stack pauses the free plan's monitors (no sign-in for 3 months)</span></figcaption></figure>
+<figure><div class="desk"><iframe src="../index.html?demo=offline&amp;theme=light" title="Can't load" loading="lazy"></iframe></div><figcaption><b>Live status could not load</b><span>?demo=offline: points to univation.betteruptime.com</span></figcaption></figure>
+</div>
+
+<h2>Phone, 390 x 844</h2>
+<p class="note">The bars show the last 30 days below 561 px; the header links move to the footer.</p>
+<div class="row">
+<figure><div class="phone"><iframe src="../index.html?demo=up&amp;theme=light" title="Phone, all normal, light" loading="lazy"></iframe></div><figcaption><b>All systems normal, light</b><span>?demo=up&amp;theme=light</span></figcaption></figure>
+<figure><div class="phone"><iframe src="../index.html?demo=up&amp;theme=dark" title="Phone, all normal, dark" loading="lazy"></iframe></div><figcaption><b>All systems normal, dark</b><span>?demo=up&amp;theme=dark</span></figcaption></figure>
+<figure><div class="phone"><iframe src="../index.html?demo=down&amp;theme=light" title="Phone, website down" loading="lazy"></iframe></div><figcaption><b>Website down now</b><span>?demo=down</span></figcaption></figure>
+<figure><div class="phone"><iframe src="../index.html?demo=offline&amp;theme=dark" title="Phone, can't load, dark" loading="lazy"></iframe></div><figcaption><b>Could not load, dark</b><span>?demo=offline&amp;theme=dark</span></figcaption></figure>
+<figure><div class="phone"><iframe src="../index.html?demo=loading&amp;theme=light" title="Phone, loading" loading="lazy"></iframe></div><figcaption><b>Loading</b><span>?demo=loading: before the JSON arrives</span></figcaption></figure>
+</div>
+</body>
+</html>
