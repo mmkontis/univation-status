@@ -11,13 +11,13 @@ and over the last 90 days.
    https://univation.betteruptime.com/index.json, in the visitor's browser, every minute. When the JSON can't be read,
    it says so and links to the backup page.
 3. **Hosting** is GitHub Pages from the `main` branch of this repository, away from the API (Cloudflare Workers) and the
-   website (Vercel), so the page stays up when they are down. The `CNAME` file holds the domain; the DNS record
+   website (also on Cloudflare Workers), so the page stays up when they are down. The `CNAME` file holds the domain; the DNS record
    `status.theunivation.com` (CNAME to `mmkontis.github.io`, not proxied) is in Univation's Cloudflare account.
 
 | Row | What Better Stack checks |
 | --- | --- |
 | API (Cloudflare Workers) | `https://api.theunivation.com/health` answers with `"ok":true` |
-| Website (Next.js on Vercel) | `https://www.theunivation.com` answers 200 |
+| Website (Next.js on Cloudflare Workers) | `https://www.theunivation.com` answers 200 |
 | Database (Supabase) | one row read through Supabase's REST API with the public key, so a real query runs and nothing is written |
 | Video calls and AI mentors | nothing yet: the page shows "Coming soon" |
 
