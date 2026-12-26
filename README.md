@@ -14,17 +14,20 @@ and over the last 90 days.
    website (also on Cloudflare Workers), so the page stays up when they are down. The `CNAME` file holds the domain; the DNS record
    `status.theunivation.com` (CNAME to `mmkontis.github.io`, not proxied) is in Univation's Cloudflare account.
 
-| Row | What Better Stack checks |
-| --- | --- |
-| API (Cloudflare Workers) | `https://api.theunivation.com/health` answers with `"ok":true` |
-| Website (Next.js on Cloudflare Workers) | `https://www.theunivation.com` answers 200 |
-| Database (Supabase) | one row read through Supabase's REST API with the public key, so a real query runs and nothing is written |
-| Video calls and AI mentors | nothing yet: the page shows "Coming soon" |
+| Row | Its line | What Better Stack checks |
+| --- | --- | --- |
+| API | Apps, sign-in and AI chat | `https://api.theunivation.com/health` answers with `"ok":true` |
+| Website | theunivation.com | `https://www.theunivation.com` answers 200 |
+| Database | Classes, messages and files | one row read at `https://db.theunivation.com` with the public key, so a real query runs and nothing is written |
+| Video calls and AI mentors | Not checked here yet | nothing yet: the page shows "Coming soon" |
 
 ## Changing it
 
 - **Rows**: `COMPONENTS` in `index.html`. A row is matched to a resource on Better Stack's status page by its public
   name. A resource on Better Stack's page that no row names still shows, after the others.
+- **A row's line** says what the part does for people, not which company hosts it or what it is built with: visitors
+  don't need that, and it goes stale. The same line stands on Better Stack's own page (Status pages, Univation, the
+  resource's explanation), so change it there too.
 - **Switching on "Video calls and AI mentors"**: in Better Stack, add a monitor for the new node and add it to the
   Univation status page with the public name `Video calls and AI mentors`. This page picks it up on its next refresh;
   no code change.

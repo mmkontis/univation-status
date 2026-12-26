@@ -175,13 +175,14 @@ footer{width:100%;max-width:1200px;margin:0 auto;padding:0 32px 28px}
 
   /**
    * The rows, in this order. `match` is the resource's public name on Better Stack's status page. A Better Stack
-   * resource no row matches still shows, after these, with its own name.
+   * resource no row matches still shows, after these, with its own name. `sub` says what the part does for people, not
+   * who hosts it or what it is built with: visitors don't need that, and it goes stale.
    */
   const COMPONENTS = [
-    { match: 'API', name: 'API', sub: 'Cloudflare Workers', icon: SERVER },
-    { match: 'Website', name: 'Website', sub: 'Next.js on Cloudflare Workers', icon: GLOBE },
-    { match: 'Database', name: 'Database', sub: 'Supabase', icon: DATABASE },
-    { match: 'Video calls and AI mentors', name: 'Video calls and AI mentors', sub: 'Runs on the new node', icon: VIDEO, soon: true },
+    { match: 'API', name: 'API', sub: 'Apps, sign-in and AI chat', icon: SERVER },
+    { match: 'Website', name: 'Website', sub: 'theunivation.com', icon: GLOBE },
+    { match: 'Database', name: 'Database', sub: 'Classes, messages and files', icon: DATABASE },
+    { match: 'Video calls and AI mentors', name: 'Video calls and AI mentors', sub: 'Not checked here yet', icon: VIDEO, soon: true },
   ]
 
   const LABEL = { up: 'Operational', slow: 'Degraded', down: 'Down', maint: 'Maintenance', paused: 'Paused', none: 'No data', soon: 'Coming soon', loading: 'Checking' }
