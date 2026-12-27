@@ -15,22 +15,26 @@
   Rows: COMPONENTS below, matched by their public name on Better Stack's page. A row marked soon shows "Coming soon"
   until a resource with its name appears there; adding the monitor to the page in Better Stack is all it takes.
 
-  Design check without live data: ?demo=up|down|slow|paused|many|offline|loading, and ?theme=light|dark.
+  "Logins" beside Sign-in opens each way to sign in, with its own state and history. Those come from our API (LOGINS
+  below), which really tries every one of them every 5 minutes. While the API can't be read the row goes by Better
+  Stack, and the opened part says so. #logins in the address opens it, so it stays open after a reload.
+
+  Design check without live data: ?demo=up|login|nologins|down|slow|paused|many|offline|loading, and ?theme=light|dark.
   Every state side by side: design/status-preview.html.
 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src https://univation.betteruptime.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src https://univation.betteruptime.com https://api.theunivation.com; base-uri 'none'; form-action 'none'">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0066FF">
-<meta name="description" content="Live status of Univation's API, website and database, with 90 days of history.">
+<meta name="description" content="Live status of Univation's API, website, database and sign-in, with 90 days of history.">
 <link rel="canonical" href="https://status.theunivation.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://status.theunivation.com/">
 <meta property="og:title" content="Univation Status">
-<meta property="og:description" content="Live status of Univation's API, website and database, with 90 days of history.">
+<meta property="og:description" content="Live status of Univation's API, website, database and sign-in, with 90 days of history.">
 <title>Univation Status</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3ClinearGradient%20id%3D%22g%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%230085FF%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231B5AF6%22%2F%3E%3C%2FlinearGradient%3E%3Ccircle%20cx%3D%22128%22%20cy%3D%22128%22%20r%3D%22128%22%20fill%3D%22url(%23g)%22%2F%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M70%2080H107V136.351C107%20143.206%20108.152%20148.759%20110.456%20153.009C112.896%20157.26%20117.91%20159.385%20125.5%20159.385C133.09%20159.385%20138.037%20157.26%20140.341%20153.009C142.78%20148.759%20144%20143.275%20144%20136.557V80H181V143.549C181%20161.099%20175.647%20173.096%20164.94%20179.54C154.368%20185.847%20141.222%20189%20125.5%20189C109.914%20189%2096.7674%20185.847%2086.0604%20179.54C75.3535%20173.096%2070%20161.167%2070%20143.755V80Z%22%2F%3E%3C%2Fsvg%3E">
 <style>
@@ -58,7 +62,7 @@ a:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:6px}
 main{flex:1;display:flex;flex-direction:column;align-items:center;padding:52px 16px 72px}
 .hero{max-width:44rem;text-align:center}
 .up{--c:var(--up);--k:var(--up-ink)}
-.slow{--c:var(--slow);--k:var(--slow-ink)}
+.slow,.part{--c:var(--slow);--k:var(--slow-ink)}
 .down{--c:var(--down);--k:var(--down-ink)}
 .maint{--c:var(--maint);--k:var(--maint-ink)}
 .none,.paused,.loading,.offline,.soon{--c:var(--none);--k:var(--none-ink)}
@@ -109,6 +113,21 @@ main{flex:1;display:flex;flex-direction:column;align-items:center;padding:52px 1
 .past .clear{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;color:var(--muted)}
 .past .clear svg{flex:none;width:16px;height:16px;color:var(--up-ink)}
 .lead{max-width:36rem;margin-top:28px;text-align:center;color:rgba(255,255,255,.84)}
+.fold{position:relative;top:-1px;display:inline-flex;align-items:center;gap:4px;margin:-4px 0 -4px 10px;padding:3px 7px 3px 10px;border:0;border-radius:8px;background:var(--soon-bg);color:var(--ink);font:inherit;font-size:12.5px;font-weight:600;line-height:1.3;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:background-color .2s}
+.fold::after{content:"";position:absolute;inset:-10px -8px}
+.fold:hover{background:var(--track)}
+.fold:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.fold svg{width:13px;height:13px;transition:transform .2s}
+.fold[aria-expanded=true] svg{transform:rotate(180deg)}
+.logins{margin-top:16px;padding-top:4px;border-top:1px solid var(--line)}
+.logins ul{list-style:none}
+.logins li{padding:11px 0 9px}
+.logins li:last-child{padding-bottom:0}
+.logins .head{align-items:center}
+.logins .name{font-size:14px;font-weight:500}
+.logins .state{flex:0 1 auto;flex-flow:row wrap;align-items:center;justify-content:flex-end;gap:2px 14px;padding:0}
+.logins .bars{height:12px;margin-top:8px}
+.logins p{padding-top:12px;font-size:13.5px;line-height:1.4;color:var(--muted)}
 .tip{position:fixed;left:0;top:0;z-index:10;pointer-events:none;max-width:240px;padding:8px 10px;border-radius:10px;background:var(--tip);color:var(--tip-ink);font-size:12.5px;line-height:1.4;text-align:left;box-shadow:0 12px 32px -12px rgba(0,0,0,.45);opacity:0;transition:opacity .12s}
 .tip.on{opacity:1}
 .tip b{display:block;font-weight:600}
@@ -121,7 +140,7 @@ footer{width:100%;max-width:1200px;margin:0 auto;padding:0 32px 28px}
 .d1{animation-delay:.08s}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}}
 @keyframes pulse{0%{box-shadow:0 0 0 .14em rgba(var(--c),.3)}70%,100%{box-shadow:0 0 0 .26em rgba(var(--c),0)}}
-@media (prefers-reduced-motion:reduce){.rise,.overall .dot{animation:none}.brand,.site,.site svg,.overall .go,.foot a,.bars i,.tip,.more,.more svg{transition:none}}
+@media (prefers-reduced-motion:reduce){.rise,.overall .dot{animation:none}.brand,.site,.site svg,.overall .go,.foot a,.bars i,.tip,.more,.more svg,.fold,.fold svg{transition:none}}
 @media (max-width:640px){.bar{gap:12px;padding:16px 20px}.logo{width:108px}.page{font-size:14px}main{padding:30px 16px 52px}.overall{font-size:clamp(30px,8.8vw,36px)}.meta{margin-top:12px;font-size:14px}.card{margin-top:30px;border-radius:18px}.list{padding:2px 18px 0}.row{padding:18px 0 16px}.past{padding:16px 18px 18px}footer{padding:0 20px 24px}.foot{flex-direction:column;justify-content:center;gap:12px;text-align:center}}
 @media (max-width:560px){.bars{gap:3px}.bars i:nth-child(-n+60){display:none}.wide{display:none}}
 @media (min-width:561px){.narrow{display:none}}
@@ -156,6 +175,8 @@ footer{width:100%;max-width:1200px;margin:0 auto;padding:0 32px 28px}
   const SOURCE = 'https://univation.betteruptime.com/index.json'
   /** Better Stack's own page for the same data: where to look when this page can't read it. */
   const BACKUP = 'https://univation.betteruptime.com'
+  /** Each way to sign in, from our own API (univation-node/node/src/logins.ts in Univation-Platform). */
+  const LOGINS = 'https://api.theunivation.com/status/logins'
   /** The day the checks began. Bars before it stay blank, whatever Better Stack fills in for them. */
   const SINCE = '2026-12-03'
   const DAYS = 90
@@ -182,6 +203,7 @@ footer{width:100%;max-width:1200px;margin:0 auto;padding:0 32px 28px}
     { match: 'API', name: 'API', sub: 'Apps, sign-in and AI chat', icon: SERVER },
     { match: 'Website', name: 'Website', sub: 'theunivation.com', icon: GLOBE },
     { match: 'Database', name: 'Database', sub: 'Classes, messages and files', icon: DATABASE },
+    { match: 'Sign-in', name: 'Sign-in', sub: 'Getting into your account', logins: true },
     { match: 'Video calls and AI mentors', name: 'Video calls and AI mentors', sub: 'Not checked here yet', icon: VIDEO, soon: true },
   ]
 
@@ -189,6 +211,8 @@ footer{width:100%;max-width:1200px;margin:0 auto;padding:0 32px 28px}
   const SUMMARY = {
     up: 'All systems normal',
     slow: 'Some systems degraded',
+    // and there is another way in
+    part: 'Some logins down',
     down: 'Some systems down',
     maint: 'Maintenance under way',
     paused: 'Checks are paused',
@@ -196,7 +220,7 @@ footer{width:100%;max-width:1200px;margin:0 auto;padding:0 32px 28px}
     loading: 'Checking the latest status',
     offline: 'Live status could not load',
   }
-  const RANK = { up: 1, maint: 2, slow: 3, down: 4 }
+  const RANK = { up: 1, maint: 2, slow: 3, part: 4, down: 5 }
   /** Past incidents shown before the button; the button shows the rest. */
   const PAST_SHOWN = 5
 
@@ -224,6 +248,7 @@ footer{width:100%;max-width:1200px;margin:0 auto;padding:0 32px 28px}
   const DAY = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
   const SHORT = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })
   const TIME = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+  const WHEN = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
   const dayDate = (day) => new Date(`${day}T00:00:00Z`)
   const fmtDay = (day) => (/^\d{4}-\d{2}-\d{2}$/.test(day) ? DAY.format(dayDate(day)) : day)
   const fmtShort = (day) => (/^\d{4}-\d{2}-\d{2}$/.test(day) ? SHORT.format(dayDate(day)) : day)
@@ -266,9 +291,37 @@ footer{width:100%;max-width:1200px;margin:0 auto;padding:0 32px 28px}
   }
   const percent = (share) => (share === null ? 'No data yet' : `<b>${share >= 1 ? '100' : (Math.floor(share * 10000) / 100).toFixed(2)}%</b> uptime`)
 
-  function barsHtml(days, label) {
+  /** What the API says about the logins: undefined while it is asked for the first time, null when it could not be read. */
+  let logins
+  /** Whether the visitor opened their list; it stays open through the refreshes. */
+  let loginsOpen = location.hash === '#logins'
+
+  /** What the logins say about signing in as a whole: they are fresher than Better Stack, and know how many. */
+  function signInNow() {
+    if (!logins) return null
+    const live = logins.stale ? [] : logins.logins.filter((l) => l.state === 'up' || l.state === 'down')
+    const down = live.filter((l) => l.state === 'down').length
+    if (!live.length) return { state: 'none' }
+    return down && down < live.length ? { state: 'part', label: `${down} of ${live.length} down` } : { state: down ? 'down' : 'up' }
+  }
+
+  /** For each day the logins that were down, by name. When none of them worked it is one line. */
+  function loginsDown() {
+    const tried = new Map()
+    for (const { name, days } of logins?.logins ?? []) {
+      for (const { day, state, downtime } of days) if (state !== 'none') tried.set(day, [...(tried.get(day) ?? []), { name: `${name} sign-in`, secs: downtime }])
+    }
+    const named = new Map()
+    for (const [day, all] of tried) {
+      const down = all.filter((l) => l.secs > 0)
+      if (down.length) named.set(day, down.length > 1 && down.length === all.length ? [{ name: 'Sign-in', secs: Math.max(...down.map((l) => l.secs)) }] : down)
+    }
+    return named
+  }
+
+  function barsHtml(days, label, before = 'No data') {
     const cells = []
-    for (let i = days.length; i < DAYS; i++) cells.push('<i class="none" data-d="No data"></i>')
+    for (let i = days.length; i < DAYS; i++) cells.push(`<i class="none" data-d="${before}"></i>`)
     for (const d of days) {
       const note = String(d.day) < SINCE && d.state === 'none' && !demo ? 'Before the checks began' : dayNote(d.state, d)
       cells.push(`<i class="${d.state}" data-t="${esc(fmtDay(d.day))}" data-d="${esc(note)}"></i>`)
@@ -278,19 +331,35 @@ footer{width:100%;max-width:1200px;margin:0 auto;padding:0 32px 28px}
     return `<div class="bars" role="img" aria-label="${esc(aria)}">${cells.join('')}</div>`
   }
 
+  const labelHtml = (state, text = LABEL[state]) => `<span class="label ${state}">${state === 'soon' ? '' : '<span class="dot" aria-hidden="true"></span>'}${esc(text)}</span>`
+  const rateHtml = (days) => `<span class="rate"><span class="wide">${percent(uptime(days, DAYS))}</span><span class="narrow">${percent(uptime(days, 30))}</span></span>`
+
+  /** Each way to sign in: a row like the others, smaller. */
+  function loginsHtml() {
+    const box = (inside) => `<div class="logins" id="logins"${loginsOpen ? '' : ' hidden'}>${inside}</div>`
+    if (!logins) return box(`<p>${logins === null ? 'The logins could not be read right now.' : 'Checking the logins'}</p>`)
+    const lines = logins.logins.map(({ name, state, days: tried }) => {
+      if (state === 'soon') return `<li><div class="head"><span class="name">${esc(name)}</span>${labelHtml('soon')}</div></li>`
+      const days = tried.map(({ day, state, downtime }) => ({ day, state, downtime_duration: downtime }))
+      return `<li><div class="head"><span class="name">${esc(name)}</span><span class="state">${rateHtml(days)}${labelHtml(logins.stale ? 'none' : state)}</span></div>${barsHtml(days, name, 'Before the checks began')}</li>`
+    })
+    return box(`<ul>${lines.join('')}</ul>${logins.stale && logins.checked ? `<p>Last checked ${esc(WHEN.format(new Date(logins.checked)))}.</p>` : ''}`)
+  }
+
+  /** What a row says now: the logins' own word for Sign-in, else Better Stack's. */
+  const stateNow = (row) => row.now?.state ?? (row.res ? stateOf(row.res.status) : row.soon ? 'soon' : 'none')
+
   function rowHtml(row, mode) {
     const res = row.res
-    const state = mode === 'loading' ? 'loading' : res ? stateOf(res.status) : row.soon ? 'soon' : 'none'
-    const label = state === 'soon'
-      ? `<span class="label soon">${LABEL.soon}</span>`
-      : `<span class="label ${state}"><span class="dot" aria-hidden="true"></span>${LABEL[state]}</span>`
+    const state = mode === 'loading' ? 'loading' : stateNow(row)
     const days = res ? daysOf(res, demo ? null : SINCE) : null
-    const rate = days ? `<span class="rate"><span class="wide">${percent(uptime(days, DAYS))}</span><span class="narrow">${percent(uptime(days, 30))}</span></span>` : ''
-    const head = `<div class="head"><span class="what"><span class="name">${esc(row.name)}</span>${row.sub ? `<span class="sub">${esc(row.sub)}</span>` : ''}</span><span class="state">${label}${rate}</span></div>`
+    const fold = row.logins ? `<button type="button" class="fold" aria-expanded="${loginsOpen}" aria-controls="logins">Logins${CHEVRON}</button>` : ''
+    const label = labelHtml(state, state === row.now?.state ? row.now.label : undefined)
+    const head = `<div class="head"><span class="what"><span class="name">${esc(row.name)}${fold}</span>${row.sub ? `<span class="sub">${esc(row.sub)}</span>` : ''}</span><span class="state">${label}${days ? rateHtml(days) : ''}</span></div>`
     if (state === 'soon') return `<li class="row soon">${head}</li>`
     const scale = `<div class="scale"><span><span class="wide">${DAYS} days ago</span><span class="narrow">30 days ago</span></span><span>Today</span></div>`
-    if (!res) return `<li class="row">${head}<div class="bars loading" aria-hidden="true">${'<i></i>'.repeat(DAYS)}</div>${scale}</li>`
-    return `<li class="row">${head}${barsHtml(days, row.name)}${scale}</li>`
+    const bars = days ? barsHtml(days, row.name) : `<div class="bars loading" aria-hidden="true">${'<i></i>'.repeat(DAYS)}</div>`
+    return `<li class="row">${head}${bars}${scale}${row.logins ? loginsHtml() : ''}</li>`
   }
 
   /** Our rows, each with its Better Stack resource when the page has one, then any resource no row asked for. */
@@ -303,7 +372,7 @@ footer{width:100%;max-width:1200px;margin:0 auto;padding:0 32px 28px}
     const rows = COMPONENTS.map((c) => {
       const res = resources.find((r) => !used.has(r) && norm(r.public_name) === norm(c.match)) ?? null
       if (res) used.add(res)
-      return { ...c, res }
+      return { ...c, res, now: c.logins ? signInNow() : null }
     })
     for (const res of resources) {
       if (!used.has(res)) rows.push({ name: res.public_name || 'Service', sub: res.explanation || '', icon: ACTIVITY, res })
@@ -315,21 +384,26 @@ footer{width:100%;max-width:1200px;margin:0 auto;padding:0 32px 28px}
   function overallOf(json, rows) {
     const live = rows.filter((r) => r.res)
     if (!live.length) return 'none'
-    const states = live.map((r) => stateOf(r.res.status))
-    if (states.every((s) => s === 'paused')) return 'paused'
-    const all = [...states, stateOf(json?.data?.attributes?.aggregate_state)].filter((s) => RANK[s])
+    if (live.every((r) => stateOf(r.res.status) === 'paused')) return 'paused'
+    // Better Stack's word for the whole page, unless it is about the logins: they know how many are down
+    const whole = live.some((r) => r.now && stateOf(r.res.status) === 'down') ? 'none' : stateOf(json?.data?.attributes?.aggregate_state)
+    const all = [...live.map(stateNow), whole].filter((s) => RANK[s])
     if (!all.length) return 'none'
     return all.reduce((worst, s) => (RANK[s] > RANK[worst] ? s : worst))
   }
 
   /** The latest troubled days (Better Stack's daily downtime) and any incident posted on the page, newest first. */
   function pastOf(json, rows) {
-    const items = []
+    const downText = (name, secs) => `${name} down${secs ? ` for ${duration(secs)}` : ''}`
+    // "Google sign-in down" instead of Better Stack's "Sign-in down" for that day
+    const named = loginsDown()
+    const items = [...named].flatMap(([day, down]) => down.map(({ name, secs }) => ({ day, state: 'down', text: downText(name, secs) })))
     for (const row of rows) {
       if (!row.res) continue
       for (const d of daysOf(row.res, demo ? null : SINCE)) {
+        if (row.logins && named.has(d.day)) continue
         const secs = Number(d.downtime_duration) || 0
-        if (d.state === 'down') items.push({ day: d.day, state: 'down', text: `${row.name} down${secs ? ` for ${duration(secs)}` : ''}` })
+        if (d.state === 'down') items.push({ day: d.day, state: 'down', text: downText(row.name, secs) })
         else if (d.state === 'slow') items.push({ day: d.day, state: 'slow', text: `${row.name} degraded${secs ? `, down for ${duration(secs)}` : ''}` })
       }
     }
@@ -358,69 +432,129 @@ footer{width:100%;max-width:1200px;margin:0 auto;padding:0 32px 28px}
     return `<h2>Past incidents</h2><ul id="past-list">${list}</ul>${more}`
   }
 
+  /** Writes only what changed, so that a refresh neither takes the keyboard's place away nor reads the headline out again. */
+  const written = {}
+  function put(id, html) {
+    if (written[id] === html) return
+    written[id] = html
+    const button = document.activeElement?.closest(`#${id} button`)?.className
+    $(id).innerHTML = html
+    if (button) $(id).querySelector(`.${button}`)?.focus({ preventScroll: true })
+  }
+
   function setOverall(state, extra = '') {
-    const band = $('overall')
-    band.className = `overall ${state}`
-    band.innerHTML = `<span class="dot" aria-hidden="true"></span><span>${SUMMARY[state]}</span>${extra}`
+    $('overall').className = `overall ${state}`
+    put('overall', `<span class="dot" aria-hidden="true"></span><span>${SUMMARY[state]}</span>${extra}`)
     document.title = state === 'loading' ? 'Univation Status' : `Univation Status: ${SUMMARY[state]}`
   }
 
   function setMeta(left) {
-    $('meta').innerHTML = `<span>${left}</span><a href="${BACKUP}">Detailed status${OUT}</a>`
+    put('meta', `<span>${left}</span><a href="${BACKUP}">Detailed status${OUT}</a>`)
   }
 
-  function render(json, sample) {
+  function render(json, meta) {
     const rows = rowsOf(json)
     setOverall(overallOf(json, rows))
-    $('list').innerHTML = rows.map((r) => rowHtml(r)).join('')
-    $('past').innerHTML = pastHtml(pastOf(json, rows))
+    put('list', rows.map((r) => rowHtml(r)).join(''))
+    put('past', pastHtml(pastOf(json, rows)))
     $('past').hidden = false
-    const now = TIME.format(new Date())
-    setMeta(sample ? `Updated ${now}<span class="chip">Sample data</span>` : `Updated ${now}, checks by Better Stack`)
+    setMeta(meta)
   }
 
   function renderLoading() {
     setOverall('loading')
-    $('list').innerHTML = COMPONENTS.map((c) => rowHtml({ ...c, res: null }, c.soon ? '' : 'loading')).join('')
+    put('list', COMPONENTS.map((c) => rowHtml({ ...c, res: null }, c.soon ? '' : 'loading')).join(''))
     $('past').hidden = true
   }
 
   function renderOffline(sample) {
     setOverall('offline', `<a class="go" href="${BACKUP}">See the detailed page${OUT}</a>`)
-    $('list').innerHTML = COMPONENTS.map((c) => rowHtml({ ...c, res: null })).join('')
+    put('list', rowsOf(null).map((r) => rowHtml(r)).join(''))
     $('past').hidden = true
     setMeta(`Could not reach Better Stack${sample ? '<span class="chip">Sample data</span>' : ''}`)
   }
 
   // --- live data ---------------------------------------------------------------------------------------
 
-  let loaded = false
+  /** Better Stack's last good answer and when it came, and whether the latest try failed. */
+  let last = null
+  let failed = false
 
-  async function load() {
+  /** Keeps the last good answer on screen and says when it is getting old; with none yet, points to Better Stack's page. */
+  function draw() {
+    if (last) render(last.json, failed ? `Last updated ${last.at}, trying again` : `Updated ${last.at}, checks by Better Stack`)
+    else if (failed) renderOffline(false)
+    else renderLoading()
+  }
+
+  async function read(url) {
     const abort = new AbortController()
     const timer = setTimeout(() => abort.abort(), TIMEOUT_MS)
     try {
-      const response = await fetch(SOURCE, { cache: 'no-store', signal: abort.signal })
-      if (!response.ok) throw new Error(`HTTP ${response.status}`)
-      render(await response.json(), false)
-      loaded = true
-    } catch {
-      // Keep the last good answer on screen and say it is getting old; with none yet, point to Better Stack's page.
-      if (loaded) setMeta(`Last updated ${$('meta').textContent.match(/\d{2}:\d{2}/)?.[0] ?? 'a while ago'}, trying again`)
-      else renderOffline(false)
+      const response = await fetch(url, { cache: 'no-store', signal: abort.signal })
+      return { status: response.status, json: await response.json() }
     } finally {
       clearTimeout(timer)
     }
   }
 
-  // --- sample data, the same shape as Better Stack's JSON -------------------------------------------------
+  async function loadStatus() {
+    try {
+      const { status, json } = await read(SOURCE)
+      if (status !== 200) throw new Error(`HTTP ${status}`)
+      last = { json, at: TIME.format(new Date()) }
+      failed = false
+    } catch {
+      failed = true
+    }
+    draw()
+  }
+
+  async function loadLogins() {
+    try {
+      // 503 when one of them is down, with the same facts
+      const { json } = await read(LOGINS)
+      logins = Array.isArray(json?.logins) ? json : null
+    } catch {
+      logins = null
+    }
+    draw()
+  }
+
+  const load = () => Promise.all([loadStatus(), loadLogins()])
+
+  // --- sample data, the same shapes as Better Stack's JSON and our API's -----------------------------------
+
+  /** The last 90 days, oldest first. */
+  function sampleDays() {
+    const today = new Date()
+    return Array.from({ length: DAYS }, (_, i) => new Date(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate() - (DAYS - 1 - i))).toISOString().slice(0, 10))
+  }
+
+  function sampleLogins(kind) {
+    if (kind === 'offline' || kind === 'nologins') return null
+    const down = kind === 'login' ? ['google'] : []
+    const trouble = { google: { 17: 1500, ...(kind === 'login' ? { 0: 840 } : {}) } }
+    const one = (key, name) => ({
+      key,
+      name,
+      state: down.includes(key) ? 'down' : 'up',
+      days: sampleDays().map((day, i) => {
+        const downtime = trouble[key]?.[DAYS - 1 - i] ?? 0
+        return { day, state: downtime ? 'down' : 'up', downtime }
+      }),
+    })
+    const soon = (key, name) => ({ key, name, state: 'soon', days: [] })
+    return {
+      ok: !down.length,
+      checked: new Date().toISOString(),
+      stale: false,
+      logins: [one('email', 'Email'), one('google', 'Google'), one('microsoft', 'Microsoft'), one('chatgpt', 'ChatGPT'), soon('apple', 'Apple'), soon('linkedin', 'LinkedIn')],
+    }
+  }
 
   function sampleJson(kind) {
-    const today = new Date()
-    const days = []
-    for (let i = DAYS - 1; i >= 0; i--) {
-      days.push(new Date(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate() - i)).toISOString().slice(0, 10))
-    }
+    const days = sampleDays()
     const history = (bad) => days.map((day, i) => {
       const [status, secs] = bad[DAYS - 1 - i] ?? ['operational', 0]
       return { day, status, downtime_duration: secs, maintenance_duration: 0 }
@@ -428,11 +562,13 @@ footer{width:100%;max-width:1200px;margin:0 auto;padding:0 32px 28px}
     const api = { 23: ['downtime', 360] }
     const web = { 41: ['downtime', 840], 9: ['degraded', 0] }
     const db = { 63: ['downtime', 180] }
-    const now = { api: 'operational', web: 'operational', db: 'operational' }
+    const signIn = { 17: ['downtime', 1500] }
+    const now = { api: 'operational', web: 'operational', db: 'operational', signIn: 'operational' }
     let aggregate = 'operational'
     if (kind === 'down') { web[0] = ['downtime', 420]; now.web = 'downtime'; aggregate = 'downtime' }
     if (kind === 'slow') { db[0] = ['degraded', 0]; now.db = 'degraded'; aggregate = 'degraded' }
-    if (kind === 'paused') { now.api = now.web = now.db = 'not_monitored' }
+    if (kind === 'login') { signIn[0] = ['downtime', 840]; now.signIn = 'downtime'; aggregate = 'downtime' }
+    if (kind === 'paused') { now.api = now.web = now.db = now.signIn = 'not_monitored' }
     if (kind === 'many') {
       Object.assign(api, { 51: ['downtime', 120], 77: ['degraded', 0] })
       Object.assign(web, { 30: ['downtime', 300], 66: ['downtime', 1260] })
@@ -455,6 +591,7 @@ footer{width:100%;max-width:1200px;margin:0 auto;padding:0 32px 28px}
         resource(11, 'API', now.api, api, 0),
         resource(12, 'Website', now.web, web, 1),
         resource(13, 'Database', now.db, db, 2),
+        resource(14, 'Sign-in', now.signIn, signIn, 3),
       ],
     }
   }
@@ -483,6 +620,14 @@ footer{width:100%;max-width:1200px;margin:0 auto;padding:0 32px 28px}
     if (e.pointerType === 'mouse' && e.target.closest('.bars i')) hideTip()
   })
   list.addEventListener('click', (e) => {
+    const fold = e.target.closest('.fold')
+    if (fold) {
+      loginsOpen = !loginsOpen
+      fold.setAttribute('aria-expanded', String(loginsOpen))
+      $('logins').hidden = !loginsOpen
+      history.replaceState(null, '', loginsOpen ? '#logins' : location.pathname + location.search)
+      return
+    }
     const bar = e.target.closest('.bars i[data-d]')
     if (!bar) return
     showTip(bar)
@@ -503,11 +648,12 @@ footer{width:100%;max-width:1200px;margin:0 auto;padding:0 32px 28px}
   // --- start --------------------------------------------------------------------------------------------
 
   if (demo !== null) {
+    if (demo !== 'loading') logins = sampleLogins(demo)
     if (demo === 'loading') renderLoading()
     else if (demo === 'offline') renderOffline(true)
-    else render(sampleJson(demo), true)
+    else render(sampleJson(demo), `Updated ${TIME.format(new Date())}<span class="chip">Sample data</span>`)
   } else {
-    renderLoading()
+    draw()
     load()
     setInterval(() => { if (!document.hidden) load() }, REFRESH_MS)
     document.addEventListener('visibilitychange', () => { if (!document.hidden) load() })
