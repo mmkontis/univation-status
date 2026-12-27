@@ -21,20 +21,26 @@ figcaption b{display:block;font-size:14px}
 figcaption span{color:var(--muted)}
 .desk{width:640px;height:725px;overflow:hidden;border-radius:14px;box-shadow:0 0 0 1px var(--line),0 12px 32px -16px rgba(15,23,42,.25);background:#fff}
 .desk iframe{width:1280px;height:1450px;border:0;transform:scale(.5);transform-origin:0 0}
+.desk.tall{height:820px}
+.desk.tall iframe{height:1640px}
 .phone{width:390px;height:844px;overflow:hidden;border-radius:28px;box-shadow:0 0 0 1px var(--line),0 12px 32px -16px rgba(15,23,42,.25);background:#fff}
 .phone iframe{width:390px;height:844px;border:0}
+.phone.tall,.phone.tall iframe{height:1500px}
 a{color:var(--brand)}
 </style>
 </head>
 <body>
 <h1>status.theunivation.com</h1>
-<p class="changed"><b>What changed on 27 December 2026.</b> Each row says what the part does for people, not which company or framework runs it. The checks and the history are unchanged.</p>
+<p class="changed"><b>What changed on 27 December 2026.</b> A new row, Sign-in, with "Logins" beside its name: it opens Email, Google, Microsoft and ChatGPT, each with its own state, uptime and day bars, and Apple and LinkedIn as Coming soon. When one of them is down the row says "1 of 4 down" and the headline "Some logins down", because there is another way in, and past incidents name it. It stays open through the refreshes, and #logins in the address opens it. The same day: each row says what the part does for people, not which company or framework runs it.</p>
 
 <h2>Desktop, 1280 wide (shown at half size)</h2>
 <p class="note">Source: <code>index.html</code>. The hero blue with its glow and grid in both modes; dark mode only turns the card dark gray.</p>
 <div class="row">
 <figure><div class="desk"><iframe src="../index.html?demo=up&amp;theme=light" title="All normal, light" loading="lazy"></iframe></div><figcaption><b>All systems normal, light</b><span>?demo=up&amp;theme=light</span></figcaption></figure>
 <figure><div class="desk"><iframe src="../index.html?demo=up&amp;theme=dark" title="All normal, dark" loading="lazy"></iframe></div><figcaption><b>All systems normal, dark</b><span>?demo=up&amp;theme=dark</span></figcaption></figure>
+<figure><div class="desk tall"><iframe src="../index.html?demo=up&amp;theme=light#logins" title="Logins open, light" loading="lazy"></iframe></div><figcaption><b>Logins opened, all normal, light</b><span>?demo=up#logins: each way to sign in, smaller than a row, day under day</span></figcaption></figure>
+<figure><div class="desk tall"><iframe src="../index.html?demo=login&amp;theme=light#logins" title="Google sign-in down, light" loading="lazy"></iframe></div><figcaption><b>Google sign-in down, light</b><span>?demo=login: amber, "1 of 4 down", past incidents say which</span></figcaption></figure>
+<figure><div class="desk tall"><iframe src="../index.html?demo=login&amp;theme=dark#logins" title="Google sign-in down, dark" loading="lazy"></iframe></div><figcaption><b>Google sign-in down, dark</b><span>?demo=login&amp;theme=dark#logins</span></figcaption></figure>
 <figure><div class="desk"><iframe src="../index.html?demo=down&amp;theme=light" title="Website down" loading="lazy"></iframe></div><figcaption><b>Website down now</b><span>?demo=down: red band, the row says Down, today's bar is red</span></figcaption></figure>
 <figure><div class="desk"><iframe src="../index.html?demo=slow&amp;theme=light" title="Database degraded" loading="lazy"></iframe></div><figcaption><b>Database degraded</b><span>?demo=slow: amber band and row</span></figcaption></figure>
 <figure><div class="desk"><iframe src="../index.html?demo=many&amp;theme=light" title="Many past incidents" loading="lazy"></iframe></div><figcaption><b>Many past incidents</b><span>?demo=many: the latest five, then "View all 9 incidents" opens the rest</span></figcaption></figure>
@@ -47,6 +53,9 @@ a{color:var(--brand)}
 <div class="row">
 <figure><div class="phone"><iframe src="../index.html?demo=up&amp;theme=light" title="Phone, all normal, light" loading="lazy"></iframe></div><figcaption><b>All systems normal, light</b><span>?demo=up&amp;theme=light</span></figcaption></figure>
 <figure><div class="phone"><iframe src="../index.html?demo=up&amp;theme=dark" title="Phone, all normal, dark" loading="lazy"></iframe></div><figcaption><b>All systems normal, dark</b><span>?demo=up&amp;theme=dark</span></figcaption></figure>
+<figure><div class="phone tall"><iframe src="../index.html?demo=up&amp;theme=light#logins" title="Phone, logins open, light" loading="lazy"></iframe></div><figcaption><b>Logins opened, all normal, light</b><span>?demo=up#logins</span></figcaption></figure>
+<figure><div class="phone tall"><iframe src="../index.html?demo=login&amp;theme=dark#logins" title="Phone, Google sign-in down, dark" loading="lazy"></iframe></div><figcaption><b>Google sign-in down, dark</b><span>?demo=login&amp;theme=dark#logins</span></figcaption></figure>
+<figure><div class="phone tall"><iframe src="../index.html?demo=nologins&amp;theme=light#logins" title="Phone, logins not readable" loading="lazy"></iframe></div><figcaption><b>The logins could not be read</b><span>?demo=nologins#logins: the row goes by Better Stack, the opened part says so</span></figcaption></figure>
 <figure><div class="phone"><iframe src="../index.html?demo=down&amp;theme=light" title="Phone, website down" loading="lazy"></iframe></div><figcaption><b>Website down now</b><span>?demo=down</span></figcaption></figure>
 <figure><div class="phone"><iframe src="../index.html?demo=offline&amp;theme=dark" title="Phone, can't load, dark" loading="lazy"></iframe></div><figcaption><b>Could not load, dark</b><span>?demo=offline&amp;theme=dark</span></figcaption></figure>
 <figure><div class="phone"><iframe src="../index.html?demo=loading&amp;theme=light" title="Phone, loading" loading="lazy"></iframe></div><figcaption><b>Loading</b><span>?demo=loading: before the JSON arrives</span></figcaption></figure>
