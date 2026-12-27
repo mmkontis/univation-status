@@ -410,11 +410,13 @@ footer{width:100%;max-width:1200px;margin:0 auto;padding:0 32px 28px}
     for (const r of json?.included ?? []) {
       if (!/status_report|incident/.test(r.type)) continue
       const a = r.attributes ?? {}
+      // Better Stack writes one by itself for every outage; its day above says it already, and for how long
+      if (a.report_type === 'automatic') continue
       const day = String(a.starts_at ?? a.started_at ?? a.created_at ?? '').slice(0, 10)
       const title = a.title ?? a.name
       if (!day || !title) continue
       const state = stateOf(a.aggregate_state)
-      items.push({ day, state: RANK[state] > 1 ? state : 'down', text: `${title}${a.ends_at || a.resolved_at ? '' : ' (ongoing)'}` })
+      items.push({ day, state: RANK[state] > 1 ? state : 'down', text: `${title}${a.ends_at || a.resolved_at || a.aggregate_state === 'resolved' ? '' : ' (ongoing)'}` })
     }
     return items.sort((a, b) => String(b.day).localeCompare(String(a.day)))
   }
